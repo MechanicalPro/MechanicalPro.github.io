@@ -49,7 +49,7 @@ export const PROFILE = {
   ],
   skillGroups: [
     { label: '机械结构设计', parts: ['SolidWorks、', 'Creo、', 'ANSYS、', 'Motor-CAD、', 'KISSsoft'] },
-    { label: '制造工艺', parts: ['熟悉CNC 加工、', '3D 打印、', '线切割等工艺，', '了解冲压、', '注塑、', '压铸、', '钣金等工艺'] },
+    { label: '机械制造工艺', parts: ['熟悉CNC 加工、', '3D 打印、', '线切割等工艺，', '了解冲压、', '注塑、', '压铸、', '钣金等工艺'] },
     { label: '交叉复合能力', parts: ['熟悉功率电机驱动元件，', 'PCB Layout，', '基本嵌入式软硬件调试，', 'AI辅助开发'] },
   ],
 };
