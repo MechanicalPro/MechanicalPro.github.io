@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node prerender.mjs",
-    "preview": "vite preview",
-    "offline": "node offline.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "framer-motion": "^12.4.7",

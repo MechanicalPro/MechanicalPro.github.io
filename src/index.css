@@ -254,13 +254,12 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
  #product-stage .segmented-dock button>div>span{font-size:12px;letter-spacing:-.02em}
 }
 
-/* Translucent profile surfaces. Keep the light source behind the text. */
+/* Subtle ceramic-white liquid glass surfaces with natural highlights & shadows */
 #profile {
   background:
-    radial-gradient(ellipse 33% 58% at 92% 23%, #acd4ff99, transparent 90%),
-    radial-gradient(ellipse 28% 55% at 62% 81%, #c6d4fe8f, transparent 82%),
-    radial-gradient(ellipse 25% 42% at 84% 73%, #b5e8f661, transparent 80%),
-    linear-gradient(116deg, #fff 12%, #f5f9ff 56%, #e5effa);
+    radial-gradient(ellipse 46% 58% at 88% 18%, rgba(235, 240, 247, 0.55), transparent 78%),
+    radial-gradient(ellipse 40% 52% at 60% 88%, rgba(240, 243, 248, 0.45), transparent 76%),
+    linear-gradient(180deg, #ffffff 0%, #fafbfc 55%, #f4f6f9 100%);
   padding-block:clamp(22px,3vw,42px);
 }
 .profile-grid {grid-template-columns:minmax(0,1.075fr) minmax(0,1fr); gap:clamp(28px,3.5vw,46px); align-items:center}
@@ -275,32 +274,37 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
 .availability svg {flex:none}
 .contacts button {font-size:13px; min-height:42px}
 header {
-  background:linear-gradient(110deg,#ffffffd6,#f7faffb0);
-  -webkit-backdrop-filter:blur(24px) saturate(165%);
-  backdrop-filter:blur(24px) saturate(165%);
-  box-shadow:inset 0 -1px 0 #ffffffb0,0 2px 14px #27426308;
+  background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,251,253,0.82));
+  -webkit-backdrop-filter:blur(20px) saturate(115%);
+  backdrop-filter:blur(20px) saturate(115%);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,0.85),0 2px 12px rgba(15,23,42,0.04);
 }
 .contacts button:last-child, .lineup>div, header nav, #profile .mt-5 > .overflow-hidden, .profile-glass {
-  background:linear-gradient(128deg,#ffffff91,#ffffff38 56%,#ffffff78);
-  border:1px solid #ffffff8f;
-  box-shadow:inset 0 1px 1px #ffffffed, inset 0 -1px 2px #94b5dc40,0 0 0 1px #43648d16,0 5px 16px #24466d0c;
-  -webkit-backdrop-filter:blur(20px) saturate(145%);
-  backdrop-filter:blur(20px) saturate(145%);
+  background:linear-gradient(135deg,rgba(255,255,255,0.86),rgba(255,255,255,0.66) 55%,rgba(252,253,255,0.82));
+  border:1px solid rgba(255,255,255,0.92);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,0.96), inset 0 -1px 2px rgba(15,23,42,0.03),0 0 0 1px rgba(15,23,42,0.06),0 6px 18px -6px rgba(15,23,42,0.07);
+  -webkit-backdrop-filter:blur(18px) saturate(112%);
+  backdrop-filter:blur(18px) saturate(112%);
 }
-header nav {background:linear-gradient(150deg,#d7e4f07a,#e8eff7a6)}
-.profile-details {display:grid; gap:24px; min-width:0; --rule:1px solid #254e7624}
+header nav {background:linear-gradient(150deg,rgba(238,241,246,0.74),rgba(244,246,250,0.84))}
+.profile-details {display:grid; gap:24px; min-width:0; --rule:1px solid rgba(20,23,31,0.09)}
 .profile-glass {
   position:relative; isolation:isolate; overflow:hidden;
   padding:18px 21px; border-radius:25px;
   background:
-    radial-gradient(ellipse 78% 80% at 0% 0%,#ffffff97,transparent 87%),
-    linear-gradient(127deg,#ffffff48,#ffffff7a 48%,#ffffff36);
-  box-shadow:inset 1px 1px 1px #ffffffed,inset -1px -1px 2px #ffffffa8,
-             inset 0 -3px 7px #6d97c225,0 1px 3px #284e7312,0 12px 30px -11px #30598e36;
+    radial-gradient(ellipse 85% 75% at 0% 0%,rgba(255,255,255,0.96),transparent 78%),
+    linear-gradient(132deg,rgba(255,255,255,0.82),rgba(255,255,255,0.68) 48%,rgba(248,250,252,0.74));
+  box-shadow:
+    inset 1px 1px 1.5px rgba(255,255,255,0.98),
+    inset -1px -1px 1.5px rgba(255,255,255,0.72),
+    inset 0 -3px 8px rgba(15,23,42,0.03),
+    0 0 0 1px rgba(15,23,42,0.06),
+    0 1px 3px rgba(15,23,42,0.04),
+    0 14px 32px -16px rgba(15,23,42,0.13);
 }
 .profile-glass::before {
   content:""; position:absolute; pointer-events:none; inset:0; border-radius:inherit;
-  background:linear-gradient(145deg,#fff 2%,transparent 32%,#ffffff32 55%,#fff 95%);
+  background:linear-gradient(142deg,rgba(255,255,255,0.98) 0%,rgba(255,255,255,0.18) 34%,rgba(255,255,255,0.06) 62%,rgba(255,255,255,0.82) 100%);
   padding:1.5px;
   -webkit-mask:linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
   -webkit-mask-composite:xor;
@@ -309,7 +313,7 @@ header nav {background:linear-gradient(150deg,#d7e4f07a,#e8eff7a6)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .profile-glass::after {
     content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-    background:radial-gradient(ellipse 220px 145px at var(--light-x,50%) var(--light-y,0%),#ffffff69,transparent);
+    background:radial-gradient(ellipse 240px 160px at var(--light-x,50%) var(--light-y,0%),rgba(255,255,255,0.85),transparent 72%);
     opacity:0; transition:opacity .32s;
   }
   .profile-glass:hover::after {opacity:1}
@@ -321,25 +325,25 @@ header nav {background:linear-gradient(150deg,#d7e4f07a,#e8eff7a6)}
 .credentials {display:grid; grid-template-columns:repeat(3,1fr); text-align:center}
 .credentials div {display:flex; flex-direction:column-reverse; gap:4px}
 .credentials div+div {border-left:var(--rule)}
-.credentials dd {font:650 24px/1.2 'Segoe UI','Microsoft YaHei',sans-serif; color:#213852}
-.credentials dt {font-size:13px; color:#475b72}
+.credentials dd {font:650 24px/1.2 'Segoe UI','Microsoft YaHei',sans-serif; color:#14171f}
+.credentials dt {font-size:13px; color:#5c6370}
 .courses {border-top:var(--rule); padding-top:14px; margin-top:15px}
-.courses p {font-size:12px; color:#546477}
+.courses p {font-size:12px; color:#5c6370}
 .profile-details h2 {display:flex; align-items:center; gap:9px; line-height:1.4; font-size:17px; margin-bottom:10px}
 .profile-details h2::before {content:''; height:1em; width:3px; background:#0873d6; border-radius:4px}
-.skills dl {font-size:14px; line-height:1.7; color:#414f62}
+.skills dl {font-size:14px; line-height:1.7; color:#3a404c}
 .skills dl div {display:grid; grid-template-columns:6.25em 1fr; gap:10px}
 .skills dl div+div {margin-top:9px}
-.skills dt {font-weight:650; color:#18385d}
+.skills dt {font-weight:650; color:#14171f}
 .courses h2 {font-size:16px}
-.courses dl {display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:7px 12px; font-size:13px; color:#3f4d5e}
+.courses dl {display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:7px 12px; font-size:13px; color:#3a404c}
 .courses dl div:nth-child(4) {grid-area:2/2}
 .courses dl div {display:flex; gap:5px; align-items:baseline}
 .courses dd {font-weight:700; color:#0863b7; font-variant-numeric:tabular-nums}
 .courses p {margin-top:9px}
-#seasons, footer {background:linear-gradient(145deg,#fff,#f4f7fa)}
+#seasons, footer {background:linear-gradient(180deg,#ffffff,#f7f8fa)}
 #seasons, #product-stage {padding-block:clamp(32px,4vw,56px)}
-#seasons p, #product-stage p:not(.spec-strip p) {line-height:1.8; text-wrap:pretty}
+#seasons p, #product-stage p:not(.spec-strip p) {line-height:1.8; text-wrap:wrap}
 #seasons h2,.lineup h2 {font-size:clamp(24px,2.5vw,32px); line-height:1.3}
 .lineup button[aria-pressed=true] {background:#e4efff; color:#0059ac; box-shadow:inset 0 0 0 1px #0066cc18}
 .pcb-gallery img {aspect-ratio:4/3; object-fit:contain}
@@ -373,9 +377,9 @@ header nav {background:linear-gradient(150deg,#d7e4f07a,#e8eff7a6)}
   .portrait {width:clamp(82px,23vw,106px); border-radius:17px}
   .identity h1 {font-size:clamp(36px,9.8vw,44px)}
   .identity > div > span {font-size:12.5px; padding:4px 10px}
-  .identity p {font-size:12.5px; text-wrap:balance}
+  .identity p {font-size:12.5px; text-wrap:wrap}
   .identity p span:last-child {font-size:12px}
-  .profile-intro .resume-justify {font-size:14px; text-align:left}
+  .profile-intro .resume-justify {font-size:14px; text-align:justify; text-justify:inter-ideograph; text-wrap:wrap}
   .contacts button {flex:auto; justify-content:center}
   .availability {font-size:14px; margin-block:16px}
   .contacts button {padding:10px 12px; gap:6px; font-size:12px}
@@ -383,10 +387,26 @@ header nav {background:linear-gradient(150deg,#d7e4f07a,#e8eff7a6)}
   .credentials dd {font-size:22px}
   .credentials dt {font-size:12.5px}
   .skills dl div {grid-template-columns:1fr; gap:2px}
-  .skills dl div:first-child dd {font-size:13px; text-wrap:pretty}
+  .skills dl div dd {text-align:justify; text-justify:inter-ideograph; text-wrap:wrap}
+  .skills dl div:first-child dd {font-size:13px; text-align:left; text-wrap:wrap}
   .skills dl div+div {margin-top:12px}
+  .courses dl {grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px}
+  .courses dl div {justify-content:space-between}
   .lineup button {min-height:42px}
-  #product-stage .resume-justify {text-align:left; line-height:1.8}
+  #product-stage h4, #product-stage h5, #product-stage [data-module] h5, .bench h5 span {text-wrap:wrap}
+  #seasons p,
+  #product-stage .precision-card > p,
+  #product-stage .prototype-panel p,
+  #product-stage .readback p,
+  #product-stage [data-module] p,
+  #product-stage [data-module] li > span:last-child {
+    text-align:justify;
+    text-justify:inter-ideograph;
+    text-wrap:wrap;
+  }
+  #product-stage .precision-card.rounded-2xl {padding:18px}
+  #seasons .graphite-panel > div:last-child {padding:20px}
+  #product-stage .resume-justify {text-align:justify; text-justify:inter-ideograph; line-height:1.8}
   .pcb-gallery span svg {display:none}
 }
 @media(min-width:761px) and (max-width:960px) {

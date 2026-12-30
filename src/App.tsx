@@ -137,7 +137,7 @@ export default function App() {
 
               <div className="mt-5 w-full space-y-3 text-[#3A404C] resume-justify">
                 {PROFILE.summaryParagraphs.map((para, i) => (
-                  <p key={i}><strong>{para.lead}</strong>{para.detail.slice(0, -7)}<span className="whitespace-nowrap">{para.detail.slice(-7)}</span></p>
+                  <p key={i}><strong>{para.lead}</strong>{para.detail.slice(0, -7)}<span className="sm:whitespace-nowrap">{para.detail.slice(-7)}</span></p>
                 ))}
               </div>
 
