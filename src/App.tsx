@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  CalendarCheck,
   Check,
   Cog,
   Copy,
@@ -107,9 +108,9 @@ export default function App() {
         className="hero-mist-gradient border-b border-black/[0.06] scroll-mt-14 py-5 sm:py-7"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-5 lg:gap-9 lg:grid-cols-12">
+          <div className="profile-grid grid">
             {/* Left 7 cols: Identity + Full Resume Core Strengths */}
-            <div className="min-w-0 lg:col-span-7">
+            <div className="min-w-0 profile-intro">
               <div className="flex items-center gap-3.5 sm:gap-6">
                 <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#ECEEF2] ring-1 ring-black/10 sm:h-28 sm:w-24">
                   <img
@@ -140,7 +141,11 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <p className="availability">
+                <CalendarCheck size={18} aria-hidden="true" />
+                <span>可立即到岗，连续稳定实习 6 个月以上。</span>
+              </p>
+              <div className="contacts flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleCopy(PROFILE.phone, 'phone')}
@@ -168,58 +173,31 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right 5 cols: Quantified Academic & Technical Specs */}
-            <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:border-l lg:border-black/[0.08] lg:pl-6">
-              <div className="grid grid-cols-3 gap-4 border-b border-black/[0.08] pb-3">
-                <div>
-                  <div className="font-mono-tech text-3xl font-semibold tracking-[-0.03em] text-[#14171F] sm:text-4xl">
-                    4.1
-                  </div>
-                  <div className="mt-1 text-xs text-[#5C6370]">本科 GPA / 5.0</div>
-                </div>
-                <div>
-                  <div className="font-mono-tech text-3xl font-semibold tracking-[-0.03em] text-[#0066CC] sm:text-4xl">
-                    8<span className="ml-0.5 text-lg font-medium">项</span>
-                  </div>
-                  <div className="mt-1 text-xs text-[#5C6370]">国家级竞赛</div>
-                </div>
-                <div>
-                  <div className="font-mono-tech text-3xl font-semibold tracking-[-0.03em] text-[#14171F] sm:text-4xl">
-                    CET-6
-                  </div>
-                  <div className="mt-1 text-xs text-[#5C6370]">英语六级</div>
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-sm font-bold tracking-wide text-[#151C28]">核心主修课程成绩</h2>
-                <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-                  {PROFILE.courses.map((c) => (
-                    <span key={c.name} className="inline-flex items-baseline gap-1">
-                      <span className="text-[#3A404C]">{c.name}</span>
-                      <span className="font-mono-tech font-semibold text-[#0066CC]">
-                        {c.score}
-                      </span>
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-2 text-[11px] text-[#8C93A0]">
-                  {PROFILE.programNote}
-                </div>
-              </div>
-
-              <div className="space-y-2 border-t border-black/[0.08] pt-3">
-                <h2 className="text-sm font-bold tracking-wide text-[#151C28]">工程技术栈</h2>
-                <dl className="grid gap-x-3 gap-y-2 text-[13px] leading-[1.65] sm:grid-cols-[auto_1fr]">
-                  {PROFILE.skillGroups.map((g) => (
-                    <div key={g.label} className="sm:contents">
-                      <dt className="font-bold text-[#293342]">{g.label}</dt>
-                      <dd className="text-[#3A404C] resume-justify">
-                        {g.parts.join('')}
-                      </dd>
+            <div className="profile-details">
+              <dl className="credentials">
+                <div><dt>本科 GPA / 5.0</dt><dd>{PROFILE.gpa.split(' ')[0]}</dd></div>
+                <div><dt>国家级竞赛</dt><dd>{PROFILE.nationalAwardsCount}</dd></div>
+                <div><dt>英语六级</dt><dd>{PROFILE.english}</dd></div>
+              </dl>
+              <div className="skills">
+                <h2>工程技术栈</h2>
+                <dl>
+                  {PROFILE.skillGroups.map(({label, parts}) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{parts.join('')}</dd>
                     </div>
                   ))}
                 </dl>
+              </div>
+              <div className="courses">
+                <h2>核心主修课程成绩</h2>
+                <dl>
+                  {PROFILE.courses.map(({name, score}) => (
+                    <div key={name}><dt>{name}</dt><dd>{score}</dd></div>
+                  ))}
+                </dl>
+                <p>{PROFILE.programNote}</p>
               </div>
             </div>
           </div>
@@ -710,12 +688,16 @@ export default function App() {
                           {activeSubsystem.mediaType && (
                             <div className="min-w-0 self-center overflow-hidden rounded-2xl border border-black/10 bg-white lg:col-span-6">
                               {activeSubsystem.mediaType === 'pcb' ? (
-                                <div className="grid grid-cols-2 gap-2 p-2">
-                                  {['front','back'].map((side,i)=>{
-                                    const image = './assets/images/pcb-'+side+'.jpg'
-                                    const title = '驱动 PCB · '+(i?'背面':'正面')
-                                    return <button type="button" key={side} className="group cursor-zoom-in overflow-hidden rounded-xl bg-gray-50" onClick={()=>setLightbox({image,title})}>
-                                      <img src={image} alt={title} loading="lazy" className="w-full transition-transform duration-500 group-hover:scale-105" />
+                                <div className="pcb-gallery grid grid-cols-2 gap-2 p-2">
+                                  {[
+                                    ['pcb-eda-front.png', 'EDA 正面设计图'],
+                                    ['pcb-eda-back.png', 'EDA 背面设计图'],
+                                    ['pcb-front.jpg', 'PCB 正面实物'],
+                                    ['pcb-back.jpg', 'PCB 背面实物'],
+                                  ].map(([file, title]) => {
+                                    const image = './assets/images/' + file
+                                    return <button type="button" key={file} className="group cursor-zoom-in overflow-hidden rounded-xl bg-gray-50" onClick={()=>setLightbox({image,title})}>
+                                      <img src={image} alt={title} loading="lazy" className="w-full object-contain transition-transform duration-500 group-hover:scale-105" />
                                       <span className="flex items-center justify-center gap-2 py-3 text-xs font-bold">{title}<ZoomIn size={14}/></span>
                                     </button>
                                   })}
