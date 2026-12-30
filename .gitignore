@@ -4,4 +4,6 @@ dist/
 .env*
 .prerender/
 portfolio.html
+.edgeone/
+
 
