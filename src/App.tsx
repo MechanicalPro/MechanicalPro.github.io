@@ -109,10 +109,10 @@ export default function App() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="profile-grid grid">
-            {/* Left 7 cols: Identity + Full Resume Core Strengths */}
+            {/* Identity and experience */}
             <div className="min-w-0 profile-intro">
-              <div className="flex items-center gap-3.5 sm:gap-6">
-                <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#ECEEF2] ring-1 ring-black/10 sm:h-28 sm:w-24">
+              <div className="identity flex items-center gap-3.5 sm:gap-6">
+                <div className="portrait shrink-0 overflow-hidden bg-[#ECEEF2] ring-1 ring-black/10">
                   <img
                     fetchPriority="high" src={PROFILE.avatar}
                     alt={PROFILE.name}
@@ -135,9 +135,9 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="mt-5 w-full space-y-3 text-[15px] sm:text-base leading-[1.8] text-[#3A404C] resume-justify">
+              <div className="mt-5 w-full space-y-3 text-[#3A404C] resume-justify">
                 {PROFILE.summaryParagraphs.map((para, i) => (
-                  <p key={i}><strong>{para.lead}</strong>{para.detail}</p>
+                  <p key={i}><strong>{para.lead}</strong>{para.detail.slice(0, -7)}<span className="whitespace-nowrap">{para.detail.slice(-7)}</span></p>
                 ))}
               </div>
 
@@ -179,25 +179,35 @@ export default function App() {
                 <div><dt>国家级竞赛</dt><dd>{PROFILE.nationalAwardsCount}</dd></div>
                 <div><dt>英语六级</dt><dd>{PROFILE.english}</dd></div>
               </dl>
-              <div className="skills">
-                <h2>工程技术栈</h2>
-                <dl>
-                  {PROFILE.skillGroups.map(({label, parts}) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{parts.join('')}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className="courses">
-                <h2>核心主修课程成绩</h2>
-                <dl>
-                  {PROFILE.courses.map(({name, score}) => (
-                    <div key={name}><dt>{name}</dt><dd>{score}</dd></div>
-                  ))}
-                </dl>
-                <p>{PROFILE.programNote}</p>
+              <div
+                className="profile-glass"
+                onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
+                  if (pointerType !== 'mouse') return;
+                  const bounds = currentTarget.getBoundingClientRect();
+                  currentTarget.style.setProperty('--light-x', (clientX - bounds.left) + 'px');
+                  currentTarget.style.setProperty('--light-y', (clientY - bounds.top) + 'px');
+                }}
+              >
+                <div className="skills">
+                  <h2>工程技术栈</h2>
+                  <dl>
+                    {PROFILE.skillGroups.map(({label, parts}) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{parts.join('')}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+                <div className="courses">
+                  <h2>核心主修课程成绩</h2>
+                  <dl>
+                    {PROFILE.courses.map(({name, score}) => (
+                      <div key={name}><dt>{name}</dt><dd>{score}</dd></div>
+                    ))}
+                  </dl>
+                  <p>{PROFILE.programNote}</p>
+                </div>
               </div>
             </div>
           </div>
