@@ -19,13 +19,18 @@
       'PingFang SC', 'Microsoft YaHei', sans-serif;
     background-color: #ffffff;
     color: #14171f;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
+    max-width: 100%;
     overflow-x: hidden;
+    overflow-x: clip;
     background-color: #ffffff;
   }
 }
@@ -33,6 +38,13 @@
 .font-mono-tech {
   font-family: 'Inter', 'Segoe UI', Arial, 'Microsoft YaHei', sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+.resume-justify {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* Soft precision industrial surface transitions (Apple / DJI / QDD inspired) */

@@ -96,7 +96,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#14171F]">
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-[#14171F]">
       <Navbar activeProduct={activeProduct} onSelectProduct={setActiveProduct} />
 
       {/* ============================================================
@@ -109,8 +109,8 @@ export default function App() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-5 lg:gap-9 lg:grid-cols-12">
             {/* Left 7 cols: Identity + Full Resume Core Strengths */}
-            <div className="lg:col-span-7">
-              <div className="flex items-center gap-3 sm:gap-6">
+            <div className="min-w-0 lg:col-span-7">
+              <div className="flex items-center gap-3.5 sm:gap-6">
                 <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#ECEEF2] ring-1 ring-black/10 sm:h-28 sm:w-24">
                   <img
                     fetchPriority="high" src={PROFILE.avatar}
@@ -118,7 +118,7 @@ export default function App() {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="inline-block rounded-full bg-[#0066CC]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#0066CC]">
                     求职意向 · {PROFILE.role}
                   </span>
@@ -126,7 +126,7 @@ export default function App() {
                     {PROFILE.name}
                   </h1>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#5C6370]">
-                    {PROFILE.school} · <span className="inline-block">{PROFILE.college}</span>
+                    {PROFILE.school} · <span>{PROFILE.college}</span>
                     <span className="block sm:inline sm:ml-2 font-mono-tech text-xs text-[#8C93A0]">
                       {PROFILE.period}
                     </span>
@@ -134,7 +134,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="mt-5 space-y-3 text-[15px] sm:text-base leading-[1.8] text-[#3A404C] text-balance">
+              <div className="mt-5 w-full space-y-3 text-[15px] sm:text-base leading-[1.8] text-[#3A404C] resume-justify">
                 {PROFILE.summaryParagraphs.map((para, i) => (
                   <p key={i}><strong>{para.lead}</strong>{para.detail}</p>
                 ))}
@@ -169,7 +169,7 @@ export default function App() {
             </div>
 
             {/* Right 5 cols: Quantified Academic & Technical Specs */}
-            <div className="flex flex-col gap-3 lg:col-span-5 lg:border-l lg:border-black/[0.08] lg:pl-6">
+            <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:border-l lg:border-black/[0.08] lg:pl-6">
               <div className="grid grid-cols-3 gap-4 border-b border-black/[0.08] pb-3">
                 <div>
                   <div className="font-mono-tech text-3xl font-semibold tracking-[-0.03em] text-[#14171F] sm:text-4xl">
@@ -210,12 +210,12 @@ export default function App() {
 
               <div className="space-y-2 border-t border-black/[0.08] pt-3">
                 <h2 className="text-sm font-bold tracking-wide text-[#151C28]">工程技术栈</h2>
-                <dl className="grid gap-x-3 gap-y-2 text-[13px] leading-[1.6] sm:grid-cols-[auto_1fr]">
+                <dl className="grid gap-x-3 gap-y-2 text-[13px] leading-[1.65] sm:grid-cols-[auto_1fr]">
                   {PROFILE.skillGroups.map((g) => (
                     <div key={g.label} className="sm:contents">
                       <dt className="font-bold text-[#293342]">{g.label}</dt>
-                      <dd className="text-[#3A404C] text-balance">
-                        {g.parts.map(part => <span className="inline-block" key={part}>{part}</span>)}
+                      <dd className="text-[#3A404C] resume-justify">
+                        {g.parts.join('')}
                       </dd>
                     </div>
                   ))}
