@@ -234,13 +234,14 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
  #product-stage .module-data>div>div{font-size:12px}
  #product-stage .module-data>div>div:first-child{font-size:13px}
 }
-@media(min-width:1024px){
- [data-module="power-pcb"]>.grid>div:first-child{display:contents}
- [data-module="power-pcb"]>.grid{row-gap:8px;align-items:center}
- [data-module="power-pcb"] h5,[data-module="power-pcb"] p,[data-module="power-pcb"] .module-data{grid-column:1/7}
- [data-module="power-pcb"] .module-data{margin:4px 0 0}
- [data-module="power-pcb"] ul{grid-column:1/-1;margin-top:12px}
- [data-module="power-pcb"]>.grid>div:last-child{grid-column:7/-1;grid-row:1/4}
+/* Let the PCB description determine its own height. Media follows in document order. */
+[data-module="power-pcb"] > .grid {grid-template-columns:minmax(0,1fr)}
+[data-module="power-pcb"] > .grid > div {grid-column:1/-1}
+[data-module="power-pcb"] .module-data {margin:16px 0 0}
+[data-module="power-pcb"] ul {margin-top:16px}
+[data-module="power-pcb"] li:not(:last-child) {margin-block:0 6px}
+@media(min-width:800px) {
+  [data-module="power-pcb"] .module-data, .pcb-gallery {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:1023px){
  #product-stage [data-module]{padding:16px}
@@ -259,32 +260,40 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
               linear-gradient(125deg, white 20%, #eef3f9);
   padding-block: clamp(22px, 3vw, 44px);
 }
-.profile-grid {grid-template-columns: minmax(0,1.37fr) minmax(405px,1fr); gap:clamp(24px,4vw,56px); align-items:center}
-.profile-intro .resume-justify {line-height:1.88; text-align:left; text-wrap:pretty}
+.profile-grid {grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap:clamp(22px,2.5vw,32px); align-items:center}
+.profile-intro .resume-justify {line-height:1.85; text-align:justify; text-wrap:wrap}
 .availability {display:flex; align-items:center; gap:9px; color:#085cae; font-weight:600; font-size:15px; line-height:1.7; margin:20px 0}
 .availability svg {flex:none}
 .contacts button {font-size:13px; min-height:42px}
-.contacts button:last-child, .skills, .courses, .lineup>div {
+.contacts button:last-child, .lineup>div {
   background:linear-gradient(125deg,#ffffffef,#ffffff8c);
   border:1px solid #ffffffeb;
   box-shadow:0 5px 22px #1c42630a, 0 0 0 1px #21476d12, inset 0 1px 1px white;
   backdrop-filter:blur(16px) saturate(120%);
 }
-.profile-details {display:grid; gap:12px; min-width:0}
-.credentials {display:grid; grid-template-columns:repeat(3,1fr); text-align:center; margin-bottom:4px}
+.profile-details {display:grid; gap:16px; min-width:0; --rule:1px solid #254e7624}
+@media(min-width:961px) {
+  .profile-details {border-left:var(--rule); padding-left:clamp(22px,2.5vw,32px)}
+  .profile-intro {container-type:inline-size}
+  .profile-intro .resume-justify {font-size:clamp(15px,3.08cqi,17px)}
+  .contacts {display:grid; grid-template-columns: 0.85fr 1.15fr; gap:12px}
+  .contacts button {justify-content:center; font-size:14px}
+}
+.credentials {display:grid; grid-template-columns:repeat(3,1fr); text-align:center}
 .credentials div {display:flex; flex-direction:column-reverse; gap:2px}
 .credentials div+div {border-left:1px solid #172d4920}
 .credentials dd {font:650 21px/1.25 'Segoe UI','Microsoft YaHei',sans-serif; color:#213852}
 .credentials dt, .courses p {font-size:12px; color:#546477}
-.skills,.courses {padding:15px 18px; border-radius:18px}
+.skills,.courses {border-top:var(--rule); padding-top:15px}
 .profile-details h2 {display:flex; align-items:center; gap:9px; line-height:1.4; font-size:17px; margin-bottom:10px}
 .profile-details h2::before {content:''; height:1em; width:3px; background:#0873d6; border-radius:4px}
-.skills dl {font-size:13px; line-height:1.7; color:#414f62}
+.skills dl {font-size:14px; line-height:1.7; color:#414f62}
 .skills dl div {display:grid; grid-template-columns:6.25em 1fr; gap:10px}
-.skills dl div+div {border-top:1px solid #233c5512; margin-top:7px; padding-top:7px}
+.skills dl div+div {margin-top:9px}
 .skills dt {font-weight:650; color:#18385d}
-.courses h2 {font-size:15px}
-.courses dl {display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:#3f4d5e}
+.courses h2 {font-size:16px}
+.courses dl {display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:7px 12px; font-size:13px; color:#3f4d5e}
+.courses dl div:nth-child(4) {grid-area:2/2}
 .courses dl div {display:flex; gap:5px; align-items:baseline}
 .courses dd {font-weight:700; color:#0863b7; font-variant-numeric:tabular-nums}
 .courses p {margin-top:9px}
@@ -294,11 +303,16 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
 #seasons h2,.lineup h2 {font-size:clamp(24px,2.5vw,32px); line-height:1.3}
 .lineup button[aria-pressed=true] {background:#e4efff; color:#0059ac; box-shadow:inset 0 0 0 1px #0066cc18}
 .pcb-gallery img {aspect-ratio:4/3; object-fit:contain}
+.pcb-gallery button:nth-child(-n+2) img {background:#030303}
+.pcb-gallery button {min-width:0}
 .pcb-gallery span {padding:9px 0; gap:4px}
 #product-stage [data-module] p {font-size:14px}
+@media(min-width:961px) and (max-width:1100px) {
+  .skills dl {font-size:13px}
+}
 @media(max-width:960px) {
   .profile-grid {grid-template-columns:100%}
-  .profile-details {grid-template-columns:1.2fr 1fr}
+  .profile-details {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); column-gap:24px}
   .credentials {grid-column:1/-1; border-top:1px solid #203e5e1c; padding-top:18px}
 }
 @media(max-width:740px) {
@@ -307,10 +321,8 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
   .profile-intro > div:first-child p {line-height:1.6; text-wrap:balance}
   .availability {font-size:14px; margin-block:16px}
   .contacts button {padding:10px 12px; gap:6px; font-size:12px}
-  .skills,.courses {padding:16px}
   .skills dl div {grid-template-columns:1fr; gap:2px}
   .skills dl {font-size:14px}
-  .courses dl {gap:6px 14px}
   .lineup button {min-height:42px}
   #product-stage .resume-justify {text-align:left; line-height:1.8}
   .pcb-gallery span svg {display:none}
@@ -320,8 +332,15 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
   .availability {font-size:13px; gap:5px}
   .pcb-gallery {grid-template-columns:100%}
 }
-.profile-intro .resume-justify p {text-wrap:balance}
-.skills dd {text-wrap:pretty}
+@media(max-width:960px) {
+  .courses dl {grid-template-columns:auto auto; justify-content:start; column-gap:clamp(14px,4vw,32px)}
+  .courses dl div:nth-child(4) {grid-area:auto}
+}
 @media(max-width:740px) {
-  .skills dl div:first-child dd {font-size:13px; text-wrap:balance}
+  .skills dl div:first-child dd {font-size:13px; text-wrap:pretty}
+  .skills dl div+div {margin-top:12px}
+}
+@media(max-width:359px) {
+  .courses dl {grid-template-columns:1fr; gap:5px}
+  .courses dl div {justify-content:space-between}
 }
