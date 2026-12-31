@@ -1,5 +1,6 @@
 import {useState,useEffect,useRef} from 'react'
 import {Pause,Play,ZoomIn} from 'lucide-react'
+import {cdnAsset} from '../utils/cdnAccel'
 
 type Preview = (item:{image:string;title:string})=>void
 const stages=['径向模型','三相绕组','槽内排线','材料参数','求解设置','磁场分布','驱动数据','转矩数据','转矩曲线','功率曲线']
@@ -28,7 +29,8 @@ export function Film({name,title,preview}:{name:string;title:string;preview:Prev
     return ()=>clearInterval(id)
   },[motor,visible,playing])
   const base='./assets/demo/'+name
-  const image=base+(motor?'-'+step+'.jpg':visible&&playing?'.webp':'.jpg')
+  const rawImage=base+(motor?'-'+step+'.jpg':visible&&playing?'.webp':'.jpg')
+  const image=cdnAsset(rawImage)
   return <div ref={ref} className={'film '+name}>
     <div className="film-frame">
       <button className="enlarge" onClick={()=>preview({image,title:motor?title+' · '+stages[step]:title})} aria-label={'放大'+title}>

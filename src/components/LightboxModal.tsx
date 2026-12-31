@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { cdnAsset } from '../utils/cdnAccel';
 
 interface LightboxModalProps {
   image: string | null;
@@ -56,7 +57,7 @@ export function LightboxModal({ image, title, subtitle, onClose }: LightboxModal
             </div>
             <div className="flex items-center justify-center overflow-auto bg-[#F5F5F7] p-4 sm:p-6">
               <img
-                src={image}
+                src={cdnAsset(image)}
                 alt={title || '预览图'}
                 className="max-h-[75vh] w-auto rounded-xl object-contain shadow-sm"
               />

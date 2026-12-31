@@ -334,7 +334,11 @@ export function ModelViewerFrame({
           <iframe
             key={`${current.id}-${reloadNonce}`}
             ref={iframeRef}
-            src={`${current.src}?embed=1${reloadNonce ? `&r=${reloadNonce}` : ''}`}
+            src={`${current.src}?embed=1${
+              typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cdn')
+                ? `&cdn=${encodeURIComponent(new URLSearchParams(window.location.search).get('cdn')!)}`
+                : ''
+            }${reloadNonce ? `&r=${reloadNonce}` : ''}`}
             title={current.label}
             onLoad={handleIframeLoad}
             className="absolute inset-0 h-full w-full border-0"
