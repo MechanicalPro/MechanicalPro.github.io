@@ -1,3 +1,5 @@
+import { cdnAsset } from '../utils/cdnAccel';
+
 export interface CertificateItem {
   id: string;
   title: string;
@@ -28,7 +30,7 @@ export const PROFILE = {
   programNote: '2+2 培养学制 · 多专业融合 · 竞赛+项目双轮驱动',
   gpa: '4.1 / 5.0',
   nationalAwardsCount: '8 项',
-  avatar: './assets/images/avatar.jpg',
+  avatar: cdnAsset('./assets/images/avatar.jpg'),
   courses: [
     { name: '材料力学', score: 99 },
     { name: '画法几何与机械制图', score: 98 },
@@ -156,7 +158,7 @@ export const SEASONS = [
     yearLabel: '2024.07 - 2025.08',
     role: '机械主力队员',
     title: '2025 ROBOCON 「飞身上篮」',
-    image: './assets/images/rc-2025.jpg',
+    image: cdnAsset('./assets/images/rc-2025.jpg'),
     description:
       '负责 R1 发射机构和整车集成，完成运球、投篮与移动机构的联调。为 R1 和 R2 设计高速舵轮，并用 ANSYS 优化 R2 轮毂。',
     achievements: [
@@ -177,7 +179,7 @@ export const SEASONS = [
     yearLabel: '2025.09 - 2026.07',
     role: '广工二队项目负责人',
     title: '2026 ROBOCON 「武林探秘」',
-    image: './assets/images/rc-2026.jpg',
+    image: cdnAsset('./assets/images/rc-2026.jpg'),
     description:
       '负责广工二队的项目管理、新队员选拔与培训。独立研发外转子串联式 FA 型 RV 关节模组，完成机械设计、驱动硬件、控制软件和台架测试。',
     achievements: [
